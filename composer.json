@@ -1,0 +1,66 @@
+{
+  "name": "rotazapp/filament-cep-input",
+  "description": "The Filament CEP Input is a custom input component designed specifically for Brazilian postal codes (CEP - Código de Endereçamento Postal). This component extends Filament's form capabilities by providing a specialized input field that handles CEP formatting, validation, and automatic address lookup.",
+  "keywords": [
+    "rotazapp",
+    "laravel",
+    "filament",
+    "filament-cep-input"
+  ],
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Rodrigo Souza",
+      "email": "rotazapp@gmail.com"
+    }
+  ],
+  "require": {
+    "php": "^8.2|^8.3|^8.4",
+    "filament/filament": "^3.0|^4.0",
+    "rotaz/geo-api": "^3.0",
+    "spatie/laravel-package-tools": "^1.14.0"
+  },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.21",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.7.4",
+        "pestphp/pest-plugin-laravel": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Rotaz\\GeoData\\Form\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Rotaz\\GeoData\\Form\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "@php ./vendor/bin/testbench icons:cache",
+            "@php ./vendor/bin/testbench package:discover --ansi"
+        ],
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Rotaz\\GeoData\\Form\\Providers\\CepInputServiceProvider"
+            ]
+        }
+    }
+}
